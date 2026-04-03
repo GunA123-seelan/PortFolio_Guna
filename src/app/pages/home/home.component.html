@@ -1,0 +1,113 @@
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow animate-float">Available for opportunities</p>
+    <h1 class="hero__title">
+      <span class="hero__name">{{ profile.name }}</span>
+      <span class="hero__role">{{ profile.role }}</span>
+    </h1>
+    <p class="hero__tagline">{{ profile.tagline }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" [href]="resumeUrl" target="_blank" rel="noopener noreferrer">View resume (PDF)</a>
+      <a class="btn btn--ghost" [href]="resumeUrl" download>Download PDF</a>
+      <button type="button" class="btn btn--ghost" (click)="scrollTo('contact')">Contact</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" data-reveal>
+  <div class="section__head">
+    <h2>About</h2>
+    <p class="section__lede">Professional summary from your resume</p>
+  </div>
+  <div class="card card--prose">
+    <p>{{ summary }}</p>
+  </div>
+</section>
+
+<section class="section section--skills" id="skills" data-reveal>
+  <div class="section__head">
+    <h2>Skills</h2>
+    <p class="section__lede">Stack aligned with enterprise Angular delivery</p>
+  </div>
+  <div class="skill-grid">
+    @for (group of skillGroups; track group.title) {
+      <article class="card skill-card">
+        <h3>{{ group.title }}</h3>
+        <div class="chip-grid">
+          @for (item of group.items; track item; let i = $index) {
+            <span class="chip" [style.--chip-delay]="i * 35 + 'ms'">{{ item }}</span>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section" id="experience" data-reveal>
+  <div class="section__head">
+    <h2>Experience</h2>
+    <p class="section__lede">Roles and impact</p>
+  </div>
+  <div class="timeline">
+    @for (job of experiences; track job.company + job.period) {
+      <article class="card timeline__item">
+        <header class="timeline__header">
+          <div>
+            <h3>{{ job.title }}</h3>
+            <p class="timeline__company">{{ job.company }}</p>
+          </div>
+          <div class="timeline__meta">
+            <span>{{ job.location }}</span>
+            <span class="timeline__period">{{ job.period }}</span>
+          </div>
+        </header>
+        <ul class="timeline__list">
+          @for (line of job.highlights; track line) {
+            <li>{{ line }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section section--split" id="education" data-reveal>
+  <div class="section__head">
+    <h2>Education &amp; learning</h2>
+  </div>
+  <div class="split">
+    <div class="card">
+      <h3>Education</h3>
+      <ul class="edu-list">
+        @for (e of education; track e.degree) {
+          <li>
+            <strong>{{ e.degree }}</strong>
+            <span>{{ e.school }}</span>
+            <span class="muted">{{ e.years }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Training (2026)</h3>
+      <ul class="timeline__list">
+        @for (t of training; track t) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--contact" id="contact" data-reveal>
+  <div class="section__head">
+    <h2>Contact</h2>
+    <p class="section__lede">Reach out for collaborations or roles</p>
+  </div>
+  <div class="card contact-card">
+    <a class="contact-link" [href]="'tel:' + profile.phone">{{ profile.phone }}</a>
+    <a class="contact-link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    <a class="contact-link" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<header class="shell__header">
+  <div class="shell__bar">
+    <a routerLink="/" fragment="top" class="shell__brand" (click)="closeMenu()">Gunaseelan S</a>
+    <button
+      type="button"
+      class="shell__menu-btn"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="site-nav"
+      (click)="toggleMenu()"
+    >
+      <span class="sr-only">Menu</span>
+      <span class="shell__burger" [class.is-open]="menuOpen()"></span>
+    </button>
+    <nav id="site-nav" class="shell__nav" [class.is-open]="menuOpen()">
+      <a routerLink="/" fragment="about" (click)="closeMenu()">About</a>
+      <a routerLink="/" fragment="skills" (click)="closeMenu()">Skills</a>
+      <a routerLink="/" fragment="experience" (click)="closeMenu()">Experience</a>
+      <a routerLink="/" fragment="education" (click)="closeMenu()">Education</a>
+      <a routerLink="/" fragment="contact" (click)="closeMenu()">Contact</a>
+      <a class="shell__nav-cta" href="/resume/guna_s.pdf" target="_blank" rel="noopener noreferrer" (click)="closeMenu()">Resume</a>
+    </nav>
+  </div>
+</header>
+<main class="shell__main">
+  <router-outlet />
+</main>
+<footer class="shell__footer">
+  <p>© {{ year }} Gunaseelan S · Built with Angular</p>
+</footer>
